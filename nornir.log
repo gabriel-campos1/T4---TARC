@@ -1,0 +1,369 @@
+2026-06-01 15:11:04,647 -  nornir.core -     INFO -        run() - Running task 'deploy_frr_bgp' with args {} on 3 hosts
+2026-06-01 15:11:04,704 - nornir.core.task -    ERROR -      start() - Host 'r3': task 'template_file' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir_jinja2\plugins\tasks\template_file.py", line 42, in template_file
+    t = env.get_template(template)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+    ...<2 lines>...
+    )
+jinja2.exceptions.TemplateNotFound: 'bgp.j2' not found in search path: './templates'
+
+2026-06-01 15:11:04,706 - nornir.core.task -    ERROR -      start() - Host 'r2': task 'template_file' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir_jinja2\plugins\tasks\template_file.py", line 42, in template_file
+    t = env.get_template(template)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+    ...<2 lines>...
+    )
+jinja2.exceptions.TemplateNotFound: 'bgp.j2' not found in search path: './templates'
+
+2026-06-01 15:11:04,707 - nornir.core.task -    ERROR -      start() - Host 'r1': task 'template_file' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir_jinja2\plugins\tasks\template_file.py", line 42, in template_file
+    t = env.get_template(template)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\jinja2\loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+    ...<2 lines>...
+    )
+jinja2.exceptions.TemplateNotFound: 'bgp.j2' not found in search path: './templates'
+
+2026-06-01 15:11:04,709 - nornir.core.task -    ERROR -      start() - Host 'r2': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 35, in deploy_frr_bgp
+    template_renderizado = task.run(
+        task=template_file,
+    ...<2 lines>...
+        **task.host.data
+    )
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: template_file (failed)
+
+
+2026-06-01 15:11:04,709 - nornir.core.task -    ERROR -      start() - Host 'r3': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 35, in deploy_frr_bgp
+    template_renderizado = task.run(
+        task=template_file,
+    ...<2 lines>...
+        **task.host.data
+    )
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: template_file (failed)
+
+
+2026-06-01 15:11:04,710 - nornir.core.task -    ERROR -      start() - Host 'r1': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 35, in deploy_frr_bgp
+    template_renderizado = task.run(
+        task=template_file,
+    ...<2 lines>...
+        **task.host.data
+    )
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: template_file (failed)
+
+
+2026-06-01 15:13:22,505 -  nornir.core -     INFO -        run() - Running task 'deploy_frr_bgp' with args {} on 3 hosts
+2026-06-01 15:13:22,973 - nornir.core.task -    ERROR -      start() - Host 'r1': task 'Aplicando comando vtysh via Fabric' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 20, in fabric_cmd
+    result = conn.run(cmd, hide=True)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\decorator\__init__.py", line 247, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 22, in opens
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 665, in open
+    result = self.client.connect(**kwargs)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 780, in _auth
+    raise SSHException("No authentication methods available")
+paramiko.ssh_exception.SSHException: No authentication methods available
+
+2026-06-01 15:13:22,975 - nornir.core.task -    ERROR -      start() - Host 'r1': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 46, in deploy_frr_bgp
+    return task.run(
+           ~~~~~~~~^
+        name="Aplicando comando vtysh via Fabric",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        task=fabric_cmd,
+        ^^^^^^^^^^^^^^^^
+        cmd=comando_final
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: Aplicando comando vtysh via Fabric (failed)
+
+
+2026-06-01 15:13:22,977 - nornir.core.task -    ERROR -      start() - Host 'r3': task 'Aplicando comando vtysh via Fabric' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 20, in fabric_cmd
+    result = conn.run(cmd, hide=True)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\decorator\__init__.py", line 247, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 22, in opens
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 665, in open
+    result = self.client.connect(**kwargs)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 780, in _auth
+    raise SSHException("No authentication methods available")
+paramiko.ssh_exception.SSHException: No authentication methods available
+
+2026-06-01 15:13:22,979 - nornir.core.task -    ERROR -      start() - Host 'r3': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 46, in deploy_frr_bgp
+    return task.run(
+           ~~~~~~~~^
+        name="Aplicando comando vtysh via Fabric",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        task=fabric_cmd,
+        ^^^^^^^^^^^^^^^^
+        cmd=comando_final
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: Aplicando comando vtysh via Fabric (failed)
+
+
+2026-06-01 15:13:23,058 - nornir.core.task -    ERROR -      start() - Host 'r2': task 'Aplicando comando vtysh via Fabric' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 20, in fabric_cmd
+    result = conn.run(cmd, hide=True)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\decorator\__init__.py", line 247, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 22, in opens
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 665, in open
+    result = self.client.connect(**kwargs)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 780, in _auth
+    raise SSHException("No authentication methods available")
+paramiko.ssh_exception.SSHException: No authentication methods available
+
+2026-06-01 15:13:23,060 - nornir.core.task -    ERROR -      start() - Host 'r2': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 46, in deploy_frr_bgp
+    return task.run(
+           ~~~~~~~~^
+        name="Aplicando comando vtysh via Fabric",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        task=fabric_cmd,
+        ^^^^^^^^^^^^^^^^
+        cmd=comando_final
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: Aplicando comando vtysh via Fabric (failed)
+
+
+2026-06-02 12:17:54,368 -  nornir.core -     INFO -        run() - Running task 'deploy_frr_bgp' with args {} on 3 hosts
+2026-06-02 12:18:15,451 - nornir.core.task -    ERROR -      start() - Host 'r2': task 'Aplicando comando vtysh via Fabric' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 20, in fabric_cmd
+    result = conn.run(cmd, hide=True)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\decorator\__init__.py", line 247, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 22, in opens
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 665, in open
+    result = self.client.connect(**kwargs)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: [WinError 10060] Uma tentativa de conexão falhou porque o componente conectado não respondeu
+corretamente após um período de tempo ou a conexão estabelecida falhou
+porque o host conectado não respondeu
+
+2026-06-02 12:18:15,453 - nornir.core.task -    ERROR -      start() - Host 'r3': task 'Aplicando comando vtysh via Fabric' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 20, in fabric_cmd
+    result = conn.run(cmd, hide=True)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\decorator\__init__.py", line 247, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 22, in opens
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 665, in open
+    result = self.client.connect(**kwargs)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: [WinError 10060] Uma tentativa de conexão falhou porque o componente conectado não respondeu
+corretamente após um período de tempo ou a conexão estabelecida falhou
+porque o host conectado não respondeu
+
+2026-06-02 12:18:15,455 - nornir.core.task -    ERROR -      start() - Host 'r3': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 46, in deploy_frr_bgp
+    return task.run(
+           ~~~~~~~~^
+        name="Aplicando comando vtysh via Fabric",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        task=fabric_cmd,
+        ^^^^^^^^^^^^^^^^
+        cmd=comando_final
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: Aplicando comando vtysh via Fabric (failed)
+
+
+2026-06-02 12:18:15,457 - nornir.core.task -    ERROR -      start() - Host 'r1': task 'Aplicando comando vtysh via Fabric' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 20, in fabric_cmd
+    result = conn.run(cmd, hide=True)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\decorator\__init__.py", line 247, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 22, in opens
+    self.open()
+    ~~~~~~~~~^^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\fabric\connection.py", line 665, in open
+    result = self.client.connect(**kwargs)
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\paramiko\client.py", line 364, in connect
+    sock.connect(addr)
+    ~~~~~~~~~~~~^^^^^^
+TimeoutError: [WinError 10060] Uma tentativa de conexão falhou porque o componente conectado não respondeu
+corretamente após um período de tempo ou a conexão estabelecida falhou
+porque o host conectado não respondeu
+
+2026-06-02 12:18:15,457 - nornir.core.task -    ERROR -      start() - Host 'r2': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 46, in deploy_frr_bgp
+    return task.run(
+           ~~~~~~~~^
+        name="Aplicando comando vtysh via Fabric",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        task=fabric_cmd,
+        ^^^^^^^^^^^^^^^^
+        cmd=comando_final
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: Aplicando comando vtysh via Fabric (failed)
+
+
+2026-06-02 12:18:15,459 - nornir.core.task -    ERROR -      start() - Host 'r1': task 'deploy_frr_bgp' failed with traceback:
+Traceback (most recent call last):
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 98, in start
+    r = self.task(self, **self.params)
+  File "C:\Users\campo\OneDrive\Documentos\ESTUDOS\UFC\DISCIPLINAS\TÓPICOS AVANÇADOS\TRABALHO PRATICO4\tasks\deploy.py", line 46, in deploy_frr_bgp
+    return task.run(
+           ~~~~~~~~^
+        name="Aplicando comando vtysh via Fabric",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        task=fabric_cmd,
+        ^^^^^^^^^^^^^^^^
+        cmd=comando_final
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\campo\AppData\Roaming\Python\Python314\site-packages\nornir\core\task.py", line 173, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: Aplicando comando vtysh via Fabric (failed)
+
+

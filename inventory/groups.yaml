@@ -1,0 +1,6 @@
+all:
+  username: root
+  password: root
+  data:
+    platform: frr
+

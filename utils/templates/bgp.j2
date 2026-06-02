@@ -1,0 +1,15 @@
+vtysh -c "configure terminal" \
+      -c "router bgp {{ asn }}" \
+      -c "bgp router-id {{ router_id }}" \
+      -c "no bgp ebgp-requires-policy" \
+{% for neighbor in neighbors %}
+      -c "neighbor {{ neighbor.ip }} remote-as {{ neighbor.asn }}" \
+{% endfor %}
+      -c "address-family ipv4 unicast" \
+{% for network in networks %}
+      -c "network {{ network }}" \
+{% endfor %}
+{% for neighbor in neighbors %}
+      -c "neighbor {{ neighbor.ip }} activate" \
+{% endfor %}
+      -c "exit-address-family"

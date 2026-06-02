@@ -1,0 +1,14 @@
+# Ignorar pastas de cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignorar ambientes virtuais (caso você crie um depois)
+.venv/
+venv/
+env/
+
+# Arquivos ocultos do sistema e do OneDrive
+.DS_Store
+Thumbs.db

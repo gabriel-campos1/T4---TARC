@@ -1,0 +1,36 @@
+---
+r1:
+  hostname: 54.147.115.167
+  port: 2201
+  data:
+    asn: 65001
+    router_id: 1.1.1.1
+    neighbors:
+      - ip: 203.0.12.2
+        asn: 65001
+    networks:
+      - 203.0.1.0/24
+
+r2:
+  hostname: 54.147.115.167
+  port: 2202
+  data:
+    asn: 65001
+    router_id: 2.2.2.2
+    neighbors:
+      - ip: 203.0.12.1
+        asn: 65001
+    networks:
+      - 203.0.1.0/24
+
+r3:
+  hostname: 54.147.115.167
+  port: 2203
+  data:
+    asn: 65010
+    router_id: 3.3.3.3
+    neighbors:
+      - ip: 203.0.23.1
+        asn: 65001
+    networks:
+      - 203.0.1.0/24
