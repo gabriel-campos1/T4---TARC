@@ -1,15 +1,61 @@
 vtysh -c "configure terminal" \
-      -c "router bgp {{ asn }}" \
-      -c "bgp router-id {{ router_id }}" \
+{%- if interfaces is defined %}
+{%- for intf in interfaces %}
+      -c "interface {{ intf.name }}" \
+      -c "ip address {{ intf.ip }}" \
+{%- endfor %}
+{%- endif %}
+{%- if static_routes is defined %}
+{%- for route in static_routes %}
+      -c "ip route {{ route }}" \
+{%- endfor %}
+{%- endif %}
+{%- if prefix_lists is defined %}
+{%- for pl in prefix_lists %}
+      -c "ip prefix-list {{ pl.name }} {{ pl.action }} {{ pl.network }}" \
+{%- endfor %}
+{%- endif %}
+{%- if route_maps is defined %}
+{%- for rm in route_maps %}
+      -c "route-map {{ rm.name }} {{ rm.action }} {{ rm.seq }}" \
+{%- if rm.match_prefix is defined %}
+      -c "match ip address prefix-list {{ rm.match_prefix }}" \
+{%- endif %}
+{%- if rm.set_as_path is defined %}
+      -c "set as-path prepend {{ rm.set_as_path }}" \
+{%- endif %}
+{%- if rm.set_local_pref is defined %}
+      -c "set local-preference {{ rm.set_local_pref }}" \
+{%- endif %}
+{%- endfor %}
+{%- endif %}
+{%- if bgp is defined %}
+      -c "router bgp {{ bgp.asn }}" \
+      -c "bgp router-id {{ bgp.router_id }}" \
+{%- if bgp.no_ebgp_requires_policy is defined and bgp.no_ebgp_requires_policy %}
       -c "no bgp ebgp-requires-policy" \
-{% for neighbor in neighbors %}
-      -c "neighbor {{ neighbor.ip }} remote-as {{ neighbor.asn }}" \
-{% endfor %}
+{%- endif %}
+{%- for neighbor in bgp.neighbors %}
+      -c "neighbor {{ neighbor.ip }} remote-as {{ neighbor.remote_as }}" \
+{%- if neighbor.password is defined %}
+      -c "neighbor {{ neighbor.ip }} password {{ neighbor.password }}" \
+{%- endif %}
+{%- if neighbor.ttl_security is defined %}
+      -c "neighbor {{ neighbor.ip }} ttl-security hops {{ neighbor.ttl_security }}" \
+{%- endif %}
+{%- if neighbor.route_maps is defined %}
+{%- for rm in neighbor.route_maps %}
+      -c "neighbor {{ neighbor.ip }} route-map {{ rm.name }} {{ rm.direction }}" \
+{%- endfor %}
+{%- endif %}
+{%- endfor %}
       -c "address-family ipv4 unicast" \
-{% for network in networks %}
-      -c "network {{ network }}" \
-{% endfor %}
-{% for neighbor in neighbors %}
+{%- for net in bgp.networks %}
+      -c "network {{ net }}" \
+{%- endfor %}
+{%- for neighbor in bgp.neighbors %}
       -c "neighbor {{ neighbor.ip }} activate" \
-{% endfor %}
-      -c "exit-address-family"
+{%- endfor %}
+      -c "exit-address-family" \
+{%- endif %}
+      -c "exit"

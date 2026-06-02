@@ -9,11 +9,17 @@ def fabric_cmd(task: Task, cmd: str) -> Result:
     host = task.host
     
     # O SimpleInventory puxará o username/password automaticamente do groups.yaml ou defaults.yaml
+    print(f"--> Tentando conectar em {task.host.name} | Usuário: {host.username} | Senha: {host.password}")
+
     conn = Connection(
         host=host.hostname,
         user=host.username,
         port=host.port,
-        connect_kwargs={"password": host.password},
+        connect_kwargs={
+            "password": host.password,
+            "look_for_keys": False,  # Ignora chaves do seu Windows
+            "allow_agent": False     # Ignora o agente SSH do Windows
+        },
     )
 
     # hide=True evita poluir stdout com logs brutos do Fabric

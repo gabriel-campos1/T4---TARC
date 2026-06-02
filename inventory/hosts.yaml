@@ -1,36 +1,152 @@
 ---
 r1:
-  hostname: 54.147.115.167
+  hostname: "34.228.236.57"
   port: 2201
   data:
-    asn: 65001
-    router_id: 1.1.1.1
-    neighbors:
-      - ip: 203.0.12.2
-        asn: 65001
-    networks:
-      - 203.0.1.0/24
+    interfaces:
+      - name: "lo"
+        ip: "1.1.1.1/32"
+      - name: "r1-eth1"
+        ip: "203.0.1.1/24"
+      - name: "r1-eth2"
+        ip: "203.0.12.1/30"
+    bgp:
+      asn: 65001
+      router_id: "1.1.1.1"
+      networks:
+        - "203.0.1.0/24"
+      neighbors:
+        - ip: "203.0.12.2"
+          remote_as: 65001
+          password: "bgp2026"
 
 r2:
-  hostname: 54.147.115.167
+  hostname: "34.228.236.57"
   port: 2202
   data:
-    asn: 65001
-    router_id: 2.2.2.2
-    neighbors:
-      - ip: 203.0.12.1
-        asn: 65001
-    networks:
-      - 203.0.1.0/24
+    interfaces:
+      - name: "lo"
+        ip: "2.2.2.2/32"
+    prefix_lists:
+      - name: "AS_PATH1"
+        action: "permit"
+        network: "203.0.1.0/24"
+      - name: "AS_PATH2"
+        action: "permit"
+        network: "203.0.2.0/24"
+      - name: "REDE_EXTERNA"
+        action: "permit"
+        network: "203.100.2.0/24"
+    route_maps:
+      - name: "MAP_R3"
+        action: "permit"
+        seq: 10
+        match_prefix: "AS_PATH1"
+        set_as_path: "65001 65001"
+      - name: "MAP_R3"
+        action: "permit"
+        seq: 20
+        match_prefix: "AS_PATH2"
+      - name: "MAP_R3"
+        action: "permit"
+        seq: 30
+      - name: "MAP_R4"
+        action: "permit"
+        seq: 10
+        match_prefix: "AS_PATH1"
+      - name: "MAP_R4"
+        action: "permit"
+        seq: 20
+        match_prefix: "AS_PATH2"
+        set_as_path: "65001 65001"
+      - name: "MAP_R4"
+        action: "permit"
+        seq: 30
+      - name: "MAP_SAIDA"
+        action: "permit"
+        seq: 10
+        match_prefix: "REDE_EXTERNA"
+        set_local_pref: 200
+      - name: "MAP_SAIDA"
+        action: "permit"
+        seq: 20
+        set_local_pref: 100
+    bgp:
+      asn: 65001
+      router_id: "2.2.2.2"
+      no_ebgp_requires_policy: true
+      networks:
+        - "203.0.1.0/24"
+        - "203.0.2.0/24"
+      neighbors:
+        - ip: "203.0.12.1"
+          remote_as: 65001
+          password: "bgp2026"
+        - ip: "203.0.23.2"
+          remote_as: 65010
+          password: "bgp2026"
+          ttl_security: 1
+          route_maps:
+            - name: "MAP_R3"
+              direction: "out"
+            - name: "MAP_SAIDA"
+              direction: "in"
+        - ip: "203.0.24.2"
+          remote_as: 65020
+          password: "bgp2026"
+          ttl_security: 1
+          route_maps:
+            - name: "MAP_R4"
+              direction: "out"
 
 r3:
-  hostname: 54.147.115.167
+  hostname: "34.228.236.57"
   port: 2203
   data:
-    asn: 65010
-    router_id: 3.3.3.3
-    neighbors:
-      - ip: 203.0.23.1
-        asn: 65001
-    networks:
-      - 203.0.1.0/24
+    interfaces:
+      - name: "lo"
+        ip: "3.3.3.3/32"
+      - name: "r3-eth1"
+        ip: "203.0.23.2/30"
+    static_routes:
+      - "203.100.2.0 255.255.255.0 Null0"
+      - "203.101.0.0 255.255.255.0 Null0"
+      - "192.168.100.0 255.255.255.0 Null0"
+    bgp:
+      asn: 65010
+      router_id: "3.3.3.3"
+      no_ebgp_requires_policy: true
+      networks:
+        - "203.100.2.0/24"
+        - "203.101.0.0/24"
+        - "192.168.100.0/24"
+      neighbors:
+        - ip: "203.0.23.1"
+          remote_as: 65001
+          password: "bgp2026"
+          ttl_security: 1
+
+r4:
+  hostname: "34.228.236.57"
+  port: 2204
+  data:
+    interfaces:
+      - name: "lo"
+        ip: "4.4.4.4/32"
+    static_routes:
+      - "203.100.2.0 255.255.255.0 Null0"
+      - "203.102.0.0 255.255.255.0 Null0"
+      - "172.16.0.0 255.255.255.0 Null0"
+    bgp:
+      asn: 65020
+      router_id: "4.4.4.4"
+      no_ebgp_requires_policy: true
+      networks:
+        - "203.100.2.0/24"
+        - "203.102.0.0/24"
+        - "172.16.0.0/24"
+      neighbors:
+        - ip: "203.0.24.1"
+          remote_as: 65001
+          password: "bgp2026"
+          ttl_security: 1
